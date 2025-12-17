@@ -6,7 +6,10 @@ RSpec.describe Author, type: :model do
     allow(ExampleJob).to receive(:new).and_return(example_job)
     allow(example_job).to receive(:perform)
 
-    described_class.create!(name: "John Doe")
+    described_class.create!(
+      name: "John Doe",
+      avatar: File.open(Rails.root.join("spec/fixtures/example.txt")),
+    )
 
     expect(example_job).to have_received(:perform).once
   end

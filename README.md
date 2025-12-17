@@ -1,24 +1,24 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Example app that demonstrates a bug with RSpec and Rails 7.2. I found the bug after upgrading my app from Rails 7.1 to 7.2.
 
-Things you may want to cover:
+When a model has an after-commit hook, if you add an attachment as part of saving an instance of the model, the hook runs twice with the default rspec setup.
 
-* Ruby version
+This doesn't happen:
+- outside of the test environment
+- when using Minitest instead of RSpec (at least with their default configurations)
+- on Rails 7.1
 
-* System dependencies
+To see the test failure, install the dependencies, then run the test:
 
-* Configuration
+```sh
+bundle install
+bundle exec rspec
+```
 
-* Database creation
+To see the test pass when you don't add the attachment, check out the previous commit and then run the test:
 
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+```sh
+git checkout HEAD~1
+bundle exec rspec
+```
